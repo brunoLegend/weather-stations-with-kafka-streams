@@ -2,9 +2,19 @@
 
 A university project about processing weather-station data with Apache Kafka. Source and configuration files are in `kafkaProject/`; the assignment deliverable is available as [the project brief](2022-is-project3.pdf).
 
-![Kafka weather-station processing architecture](kafka-architecture.svg)
+```mermaid
+flowchart LR
+    DB[(PostgreSQL<br/>station metadata)] --> SRC[JDBC source connector]
+    SRC -->|station data| META[Station metadata]
+    WX[WeatherStations producer] -->|standardWeather<br/>weatherAlerts| K[(Kafka topics)]
+    META --> K
+    K --> KS[Kafka Streams]
+    KS -->|counts · min/max · averages<br/>alert summaries| OUT[(Result topics)]
+    OUT --> SINK[JDBC sinks]
+    SINK -->|per station / location| DB
+```
 
-The diagram summarizes the checked-in source topology. The report PDF contains the original deliverable material and its project-specific figures.
+The flow is rendered directly in this README. [Open the standalone architecture graphic](kafka-architecture.svg) or see the [project PDF](2022-is-project3.pdf) for the original deliverable figures.
 
 ## Repository contents
 
