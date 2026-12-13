@@ -1,16 +1,16 @@
 # Weather Stations with Kafka Streams
 
-A university project repository for a weather-station data-processing project using Apache Kafka. The source project is in `kafkaProject/`; the accompanying assignment brief is `2022-is-project3.pdf`.
+A university project about processing weather-station data with Apache Kafka. Source and configuration files are in `kafkaProject/`; the assignment deliverable is available as [the project brief](2022-is-project3.pdf).
 
 ## Repository contents
 
-- `kafkaProject/` — project source, configuration, and container-related files
-- `2022-is-project3.pdf` — assignment brief
+- `kafkaProject/` — source, configuration, and container-related files
+- [`2022-is-project3.pdf`](2022-is-project3.pdf) — assignment brief and architecture context
 
 ## Getting started
 
-Review the configuration files and assignment brief first. The repository does not yet document a verified one-command startup sequence, so use the project configuration as the source of truth for required Kafka services and settings.
+Review the configuration files and assignment brief first. The repository does not document a verified one-command startup sequence, so use the checked-in project configuration for required services and settings.
 
-## Status
+## Takeaway
 
-Coursework / learning project. Kafka broker, topic, and application details should be taken from the checked-in project configuration.
+Kafka provides a durable event log that lets producers and stream processors evolve independently. It also introduces operational requirements—broker setup, topic configuration, and consumer progress—that should be considered alongside the processing logic. Refer to the assignment deliverable for the project-specific architecture and conclusions.
