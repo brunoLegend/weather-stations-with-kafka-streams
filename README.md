@@ -2,6 +2,10 @@
 
 A university project about processing weather-station data with Apache Kafka. Source and configuration files are in `kafkaProject/`; the assignment deliverable is available as [the project brief](2022-is-project3.pdf).
 
+![Kafka weather-station processing architecture](kafka-architecture.svg)
+
+The diagram summarizes the checked-in source topology. The report PDF contains the original deliverable material and its project-specific figures.
+
 ## Repository contents
 
 - `kafkaProject/` — source, configuration, and container-related files
