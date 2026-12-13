@@ -3,15 +3,26 @@
 A university project about processing weather-station data with Apache Kafka. Source and configuration files are in `kafkaProject/`; the assignment deliverable is available as [the project brief](2022-is-project3.pdf).
 
 ```mermaid
-flowchart LR
-    DB[(PostgreSQL<br/>station metadata)] --> SRC[JDBC source connector]
-    SRC -->|station data| META[Station metadata]
-    WX[WeatherStations producer] -->|standardWeather<br/>weatherAlerts| K[(Kafka topics)]
-    META --> K
-    K --> KS[Kafka Streams]
-    KS -->|counts · min/max · averages<br/>alert summaries| OUT[(Result topics)]
-    OUT --> SINK[JDBC sinks]
-    SINK -->|per station / location| DB
+flowchart TB
+    subgraph INPUTS["Data sources"]
+        direction LR
+        DB[("PostgreSQL<br/>station metadata")] --> SRC["JDBC source<br/>Kafka Connect"] --> ST["Station metadata topic"]
+        WX["WeatherStations<br/>event producer"] --> WT["Kafka input topics<br/>standardWeather<br/>weatherAlerts"]
+    end
+
+    ST --> KS["Kafka Streams<br/>keyed and windowed processing"]
+    WT --> KS
+
+    KS --> OUT["Result topics<br/>counts per station and location<br/>minimum / maximum temperatures<br/>averages and alert summaries"]
+    OUT --> SINK["JDBC sink connectors"]
+    SINK --> TABLES[("PostgreSQL result tables<br/>readings per station<br/>readings per location")]
+
+    classDef source fill:#eaf7f0,stroke:#428463,color:#20334b,stroke-width:2px
+    classDef topic fill:#fff4e8,stroke:#bd7624,color:#20334b,stroke-width:2px
+    classDef stream fill:#eaf2ff,stroke:#4274ad,color:#20334b,stroke-width:3px
+    class DB,WX,TABLES source
+    class ST,WT,OUT topic
+    class KS stream
 ```
 
 The flow is rendered directly in this README. [Open the standalone architecture graphic](kafka-architecture.svg) or see the [project PDF](2022-is-project3.pdf) for the original deliverable figures.
